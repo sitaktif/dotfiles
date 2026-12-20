@@ -607,7 +607,7 @@ nnoremap <c-q> :History<cr>
 " fzf_fullscreen (bool/int): 1 to run in fullscreen, 0 otherwise
 function! s:fzf_rg(rg_query, rg_opts, fzf_opts, fzf_fullscreen)
   call fzf#vim#grep(
-  \   'rg --column --line-number --no-heading --color=always --smart-case '.join(a:rg_opts).' '.shellescape(a:rg_query),
+  \   'rg --column --line-number --no-heading --color=always --smart-case '.join(a:rg_opts).' '.shellescape(a:rg_query).' || true',
   \   1,
   \   fzf#vim#with_preview({'options': a:fzf_opts}, 'right:50%:hidden', '?'),
   \   a:fzf_fullscreen)

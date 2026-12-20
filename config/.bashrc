@@ -7,4 +7,4 @@ fi
 # Worktrunk
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init bash)"; fi
 
-[[ -e "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
+if [[ -e "$HOME/.local/bin/env" ]]; then . "$HOME/.local/bin/env"; fi

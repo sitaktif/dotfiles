@@ -7,4 +7,4 @@ if [[ -d /home/sitaktif/.config/rc.d ]]; then
 fi
 # END ANSIBLE MANAGED BLOCK
 
-[[ -e "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
+if [[ -e "$HOME/.local/bin/env" ]]; then . "$HOME/.local/bin/env"; fi
