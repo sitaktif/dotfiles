@@ -7,4 +7,5 @@ export PATH="$HOME/.poetry/bin:$PATH"
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 [[ -f "/snap/bin" ]] && export PATH="$PATH:/snap/bin"
 
+# uv
 if [[ -e "$HOME/.local/bin/env" ]]; then . "$HOME/.local/bin/env"; fi

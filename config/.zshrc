@@ -15,4 +15,5 @@ alias cx='mkdir -p ~/git/claude-onshots && cd ~/git/claude-oneshots && claude'
 # Worktrunk
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 
+# uv
 if [[ -e "$HOME/.local/bin/env" ]]; then . "$HOME/.local/bin/env"; fi
