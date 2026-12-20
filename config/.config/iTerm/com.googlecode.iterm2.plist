@@ -2,8 +2,30 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>AIFeatureFunctionCalling</key>
+	<true/>
+	<key>AIFeatureHostedCodeInterpeter</key>
+	<true/>
+	<key>AIFeatureHostedFileSearch</key>
+	<true/>
+	<key>AIFeatureHostedWebSearch</key>
+	<true/>
+	<key>AIFeatureStreamingResponses</key>
+	<true/>
+	<key>AITermAPI</key>
+	<integer>2</integer>
+	<key>AIVectorStore</key>
+	<integer>0</integer>
 	<key>AdjustWindowForFontSizeChange</key>
 	<false/>
+	<key>AiMaxTokens</key>
+	<integer>1050000</integer>
+	<key>AiModel</key>
+	<string>gpt-5.4</string>
+	<key>AiResponseMaxTokens</key>
+	<integer>128000</integer>
+	<key>AitermURL</key>
+	<string>https://api.openai.com/v1/responses</string>
 	<key>AllowClipboardAccess</key>
 	<true/>
 	<key>AnimateDimming</key>
@@ -11,6 +33,8 @@
 	<key>AutoHideTmuxClientSession</key>
 	<false/>
 	<key>CheckTestRelease</key>
+	<true/>
+	<key>ClaudeCodeWorkgroupUpsellSuppressed</key>
 	<true/>
 	<key>ClosingHotkeySwitchesSpaces</key>
 	<false/>
@@ -4667,7 +4691,7 @@
 	<real>2.0799999237060547</real>
 	<key>GlobalKeyMap</key>
 	<dict>
-		<key>0x20-0x20000-0x31</key>
+		<key>0x20-0x20000-0x31-0x1</key>
 		<dict>
 			<key>Action</key>
 			<integer>12</integer>
@@ -4769,7 +4793,7 @@
 			<key>Text</key>
 			<string></string>
 		</dict>
-		<key>0xd-0x100000-0x24</key>
+		<key>0xd-0x100000-0x24-0x1</key>
 		<dict>
 			<key>Action</key>
 			<integer>12</integer>
@@ -5163,6 +5187,8 @@
 			<false/>
 			<key>Disable Window Resizing</key>
 			<true/>
+			<key>Enable Triggers in Interactive Apps</key>
+			<false/>
 			<key>Flashing Bell</key>
 			<false/>
 			<key>Foreground Color</key>
@@ -5397,6 +5423,29 @@
 					<string>SendTextTrigger</string>
 					<key>parameter</key>
 					<string></string>
+					<key>regex</key>
+					<string></string>
+				</dict>
+				<dict>
+					<key>action</key>
+					<string>BellTrigger</string>
+					<key>contentregex</key>
+					<string></string>
+					<key>disabled</key>
+					<integer>0</integer>
+					<key>eventParams</key>
+					<dict>
+						<key>exitCodeFilter</key>
+						<string>!0</string>
+					</dict>
+					<key>matchType</key>
+					<integer>101</integer>
+					<key>name</key>
+					<string>Play sound non non-zero command</string>
+					<key>parameter</key>
+					<string></string>
+					<key>partial</key>
+					<false/>
 					<key>regex</key>
 					<string></string>
 				</dict>

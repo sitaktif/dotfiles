@@ -345,6 +345,8 @@ set_mac_prefs() {
     # 2 = Prompt for each website one time only
     defaults write com.apple.Safari SafariGeolocationPermissionPolicy -int 2
 
+    # Emojis: directly show the full list (skip suggestions)
+    sudo defaults write /Library/Preferences/FeatureFlags/Domain/UIKit.plist emoji_enhancements -dict-add Enabled -bool NO
     #  # Examples from gibfahn
     #
     #  # Create global shortcut "Merge all windows" ⌘-M

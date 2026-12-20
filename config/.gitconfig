@@ -15,7 +15,7 @@
     pager = delta --paging=always
 
 [delta]
-    # syntax-theme = Monokai Extended
+    # syntax-theme = Monokai Extended | Dracula
     syntax-theme = Dracula
     line-numbers = true
     side-by-side = false
@@ -162,6 +162,7 @@
 
     # Install git-lfs locally (current repo only)
     lfs-setup = "! git config core.hooksPath .git/hooks && git lfs install --local && git lfs fetch && git lfs checkout #" # Set up local git-lfs.
+	cff = "!f() { git add \"$1\" && git commit --fixup \"$(git log -n 1 --pretty=format:%h -- \"$1\")\"; }; f"
 
 [init]
     defaultBranch = main

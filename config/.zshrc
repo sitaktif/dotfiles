@@ -1,9 +1,9 @@
 ## Defines both bash and zsh options
-if [[ -f ~/.zshrc.misc ]]; then
-    . ~/.zshrc.misc
-fi
 if [[ -f ~/.commonrc ]]; then
     . ~/.commonrc
+fi
+if [[ -f ~/.zshrc.misc ]]; then
+    . ~/.zshrc.misc
 fi
 
 # This is slow. Given how often I use conda, I can just activate it manually when needed.
@@ -25,3 +25,7 @@ fi
 
 test -e /Users/rchossart/.iterm2_shell_integration.zsh && source /Users/rchossart/.iterm2_shell_integration.zsh || true
 export PATH="$PATH:$HOME/.npm-global/bin"
+
+alias cx='cd ~/geo/claude-oneshots && claude'
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi

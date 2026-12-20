@@ -78,7 +78,7 @@ call plug#begin('~/.vim/plugged')
 
 Plug 'nvim-lua/plenary.nvim'
 
-Plug 'itchyny/lightline.vim'                        " Nice looking status bar
+Plug 'nvim-lualine/lualine.nvim'                    " Nice looking status bar
 Plug 'Shougo/echodoc.vim'                           " Complete func signatures in cmd
 Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-surround'
@@ -96,7 +96,7 @@ Plug 'tpope/vim-unimpaired'
 Plug 'tpope/vim-repeat'
 Plug 'tommcdo/vim-exchange'
 Plug 'tpope/vim-sleuth'
-Plug 'ap/vim-readdir' " Simpler file browser / explorer.
+" Plug 'ap/vim-readdir' " Simpler file browser / explorer.
 Plug 'tpope/vim-abolish' " :Subvert (substitute with case preserve) and 'coerce to different casing' with crX: MixedCase (crm), camelCase (crc), snake_case (crs), UPPER_CASE (cru), dash-case (cr-), dot.case (cr.), space case (cr<space>), and Title Case (crt)
 Plug 'terryma/vim-expand-region' " Incremental selection (like ctrl-w in IDEA)
 Plug 'kana/vim-textobj-user' " requirement for textobj plugins
@@ -106,16 +106,20 @@ Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
 Plug 'junegunn/gv.vim'
 Plug 'junegunn/vim-easy-align'
-Plug 'justinmk/vim-sneak' " multiline f-motion with two letters
+" Plug 'justinmk/vim-sneak' " multiline f-motion with two letters
 Plug 'sjl/gundo.vim' " Interactive undo tree
 Plug 'michaeljsmith/vim-indent-object' " ii object for 'inner indent' (useful for python)
-Plug 'qpkorr/vim-bufkill'
 Plug 'vim-scripts/a.vim'
 Plug 'fidian/hexmode'
 
 Plug 'dstein64/vim-startuptime'
 
 Plug 'cgrindel/vim-bazelrc'
+
+" Bazel IDE integration (build/test/run/navigate)
+Plug 'the-code-samurai-97/bazel-nvim'
+" Picker UI used by :BazelTargets and :BazelRdeps
+Plug 'folke/snacks.nvim'
 
 if exists('##TextYankPost')
   Plug 'machakann/vim-highlightedyank'
@@ -277,8 +281,7 @@ set previewheight=15 " Make the preview window 15 lines high (default is 12)
 
 " Auto-folding and auto-layout (e.g. for vim help files)
 " TODO: do it by filetype
-set foldenable "Automatic folding
-set foldmethod=marker "Folds automatically between {{{ and }}}
+set foldlevelstart=99
 
 " Mouse
 set mouse=a "Use mouse (all)
@@ -342,10 +345,10 @@ noremap ' `
 nnoremap gp `[v`]
 
 " Remove search hilights
-noremap <C-l> :noh<CR><C-l>
+"noremap <C-l> :noh<CR><C-l>
 
 " I don't really use ex mode (maybe I should but the current mapping is crap)
-nnoremap Q :pclose <bar> :cclose <bar> lclose <bar> helpclose <bar> nohlsearch <cr>
+nnoremap 0q :pclose <bar> :cclose <bar> lclose <bar> helpclose <bar> nohlsearch <cr>
 
 " Common typos when saving/editing
 nnoremap q: :q
@@ -429,6 +432,10 @@ if has("nvim")
   " Current file's directory. Easy to type with <C-.><C-/> (the latter will
   " just input a normal slash).
   cnoremap <C-.> %:h
+
+  lua <<EOF
+  vim.keymap.set('n', '-', '<Plug>(nvim-dir-up)')
+EOF
 endif
 
 " Git
@@ -521,36 +528,6 @@ endif
 "}}}
 
 " ---| PLUGINS |--- {{{
-
-"" Lightline - status line
-
-" Display the file path (not just the basename)
-let g:lightline = {
-\   'component_function': {
-\     'filename': 'LightLineFilename'
-\   }
-\ }
-function! LightLineFilename()
-  return fnamemodify(expand('%'), ':~:.')
-endfunction
-
-let g:lightline.active = {
-\ 'left': [ [ 'mode', 'paste' ],
-\           [ 'readonly', 'filename', 'modified' ] ],
-\ 'right': [ [ 'lineinfo' ],
-\            [ 'percent' ],
-\            [ 'fileformat', 'fileencoding', 'filetype' ] ] }
-let g:lightline.inactive = {
-\ 'left': [ [ 'filename', 'modified' ] ],
-\ 'right': [ [ 'lineinfo' ],
-\            [ 'percent' ] ] }
-let g:lightline.tabline = {
-\ 'left': [ [ 'tabs' ] ],
-\ 'right': [ [ 'close' ] ] }
-
-" line:col/linewidth
-let g:lightline.component = {
-\ 'lineinfo': '%3l:%-2v/%{strwidth(getline("."))}' }
 
 "" Neoterm
 let g:neoterm_default_mod='belowright'

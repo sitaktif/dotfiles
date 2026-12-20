@@ -1,8 +1,5 @@
-tap "homebrew/bundle"
-tap "homebrew/services"
 brew "ansible"
 brew "arping"
-brew "asciinema"
 brew "autoconf"
 brew "automake"
 brew "bash"
@@ -89,7 +86,6 @@ brew "psutils"
 brew "pyenv"
 brew "python"
 brew "rbenv"
-brew "redis"
 brew "ripgrep"
 brew "rpm"
 brew "ruby"
@@ -101,10 +97,14 @@ brew "swig"
 brew "tcl-tk"
 brew "tmux"
 brew "tree"
+brew "tree-sitter"
+brew "tree-sitter-cli"
+brew "tree-sitter-python"
+brew "tree-sitter-go"
 brew "watch"
 brew "yarn"
 brew "yq"
-brew "z"
+brew "zoxide"
 brew "zlib"
 brew "zstd"
 
@@ -116,25 +116,19 @@ cask "Firefox"
 # cask "LaunchBar"   # Spotlight replacement
 cask "syntax-highlight"  # Quicklook (spacebar in Finder) for source code and other files
 cask "qlmarkdown"  # Quicklook (spacebar in Finder) for markdown preview
-cask "sanesidebuttons"  # Back and Previous using the mouse.
+# cask "sanesidebuttons"  # Back and Previous using the mouse.
 cask "spotify"
 cask "vimr"        # Nice/fast Neovim Gui
-cask "time-out"
+# cask "time-out"
 cask "copyq"
 cask "macfuse"
 # cask "pgadmin4"
 # cask "wireshark"
 cask "Discord"
 cask "Workflowy"
-cask "Logseq"
+cask "Obsidian"
+# cask "Logseq"
 cask "Vlc"
 
-mas "CalcMadeEasy", id: 417402227
-mas "GarageBand", id: 682658836
 mas "iMovie", id: 408981434
-mas "Keynote", id: 409183694
 mas "Lungo", id: 1263070803
-mas "Numbers", id: 409203825
-mas "Pages", id: 409201541
-mas "Pocket", id: 568494494
-mas "Slack", id: 803453959

@@ -8,23 +8,24 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "Ensures the right key is entered for Enter/Return in Enchanté.",
-                        "enabled": false,
+                        "description": "Safari: map F1 to Cmd-E (Last tab with ReTab extension)",
                         "manipulators": [
                             {
                                 "conditions": [
                                     {
                                         "bundle_identifiers": [
-                                            "^com\\.apple\\.internal\\.enchante$"
+                                            "^com\\.apple\\.Safari$"
                                         ],
                                         "type": "frontmost_application_if"
                                     }
                                 ],
-                                "from": {
-                                    "key_code": "return_or_enter",
-                                    "modifiers": { "optional": ["any"] }
-                                },
-                                "to": [{ "key_code": "keypad_enter" }],
+                                "from": { "key_code": "f1" },
+                                "to": [
+                                    {
+                                        "key_code": "e",
+                                        "modifiers": ["left_command"]
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -139,7 +140,7 @@
                         ]
                     },
                     {
-                        "description": "Open apps with hyper-<letter> - f:finder, r:dropbox, z:iTerm, v:VimR, w:obsidian, q:obsidian-tasks-doc, d:ideaIJ, c:pycharm, a:things, x:firefox, s:safari",
+                        "description": "Open apps with hyper-<letter> - f:finder, r:dropbox, z:iTerm, v:VimR, w:workflowy, q:workflowy-tasks, b:workflowy-board, c:obsidian, d:ideaIJ, x:firefox, s:safari, a:things",
                         "manipulators": [
                             {
                                 "from": {
@@ -178,7 +179,7 @@
                                     "key_code": "w",
                                     "modifiers": { "mandatory": ["control", "command", "option", "shift"] }
                                 },
-                                "to": [{ "shell_command": "open -a Obsidian.app" }],
+                                "to": [{ "shell_command": "open -a Workflowy.app" }],
                                 "type": "basic"
                             },
                             {
@@ -186,7 +187,15 @@
                                     "key_code": "q",
                                     "modifiers": { "mandatory": ["control", "command", "option", "shift"] }
                                 },
-                                "to": [{ "shell_command": "open 'obsidian://open?vault=work&file=tasks%2FTasks' # Open Tasks doc in obsidian" }],
+                                "to": [{ "shell_command": "open 'workflowy://workflowy.com/#/a794b774236a' # Open Tasks doc in obsidian" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "b",
+                                    "modifiers": { "mandatory": ["control", "command", "option", "shift"] }
+                                },
+                                "to": [{ "shell_command": "open 'workflowy://workflowy.com/#/70d622788166' # Open Work Board in Workflowy" }],
                                 "type": "basic"
                             },
                             {
@@ -195,14 +204,6 @@
                                     "modifiers": { "mandatory": ["control", "command", "option", "shift"] }
                                 },
                                 "to": [{ "shell_command": "open -a 'IntelliJ IDEA.app'" }],
-                                "type": "basic"
-                            },
-                            {
-                                "from": {
-                                    "key_code": "c",
-                                    "modifiers": { "mandatory": ["control", "command", "option", "shift"] }
-                                },
-                                "to": [{ "shell_command": "open -a 'PyCharm.app'" }],
                                 "type": "basic"
                             },
                             {
@@ -227,6 +228,14 @@
                                     "modifiers": { "mandatory": ["control", "command", "option", "shift"] }
                                 },
                                 "to": [{ "shell_command": "open -a Safari.app" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "c",
+                                    "modifiers": { "mandatory": ["control", "command", "option", "shift"] }
+                                },
+                                "to": [{ "shell_command": "open -a Obsidian.app" }],
                                 "type": "basic"
                             }
                         ]
@@ -487,7 +496,7 @@
                         },
                         {
                             "from": { "key_code": "f6" },
-                            "to": [{ "key_code": "f13" }]
+                            "to": [{ "generic_desktop": "do_not_disturb" }]
                         },
                         {
                             "from": { "key_code": "f7" },

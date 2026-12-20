@@ -58,9 +58,6 @@ exists() { command -v "$1" >/dev/null 2>&1; } # Check if command exists (is in p
 #     OPTIONS / ENV VARS      #
 ###############################
 
-# Binaries in home
-export PATH=~/bin:~/.cargo/bin:${GOPATH:-$HOME/go}/bin:$PATH
-
 # Less (--quit-if-one-screen needs version >= 520 to work with alternate screens, i.e. without --no-init)
 # Tab is 4 spaces, search ignores case, enable colours, cat if less than one screen.
 # --status-column: column to show lines matching current search or first unread line after moving,
@@ -80,6 +77,7 @@ export VISUAL="$EDITOR"
 export PAGER=less
 
 export XDG_CONFIG_HOME=~/.config
+export XDG_CACHE_HOME=~/.cache  # default cache dir is ~/Library/Caches on macOS.
 
 [[ -z $TERM ]] && export TERM=xterm-256color
 
@@ -96,15 +94,14 @@ if exists brew; then
     fi
 fi
 
+# Binaries in home
+export PATH=~/bin:~/.cargo/bin:${GOPATH:-$HOME/go}/bin:$PATH
+
 # Dircolors (ls output)
 if exists dircolors && [[ -f ~/.dircolors ]] ; then
     # Works for Mac - does it for others?
     eval "$(dircolors "$HOME/.dircolors")"
 fi
-
-# Go
-export PATH=$PATH:$GOPATH/bin
-export GOPATH="$HOME/go"
 
 # Misc
 export VAGRANT_DEFAULT_PROVIDER=virtualbox
@@ -210,16 +207,23 @@ gpr() {
 
     local github_user=rchossart  # <-- Amend accordingly
 
-    command -v hub >/dev/null 2>&1 || { echo "This requires 'hub' to be installed --> 'brew install hub'"; return 1; }
+    command -v gh >/dev/null 2>&1 || { echo "This requires 'gh' to be installed --> 'brew install gh'"; return 1; }
     local symbolic_rev=$(git rev-parse --abbrev-ref HEAD)
-    local unacceptable_branch='^dev$|^devel$|^master$|^release$'
+    local unacceptable_branch='^(dev|devel|master|release|main)$'
     if [[ $symbolic_rev == HEAD ]]; then
         echo "Cannot create PR in detached HEAD mode." && return 1
     elif [[ $symbolic_rev =~ $unacceptable_branch ]]; then
         echo "Not creating PR from '$symbolic_rev'. Please use a feature branch instead." && return 2
     fi
     git push origin "$symbolic_rev" -u || return 1
-    hub compare "$github_user:$symbolic_rev"
+    # Figure out repo from the "up" remote if it exists
+    push_repo=$(git remote -v |
+        sed -n 's,^up[[:space:]]*\([^[:space:]]*\)[[:space:]]*(push)$,\1,p' |
+        sed 's,^https://\(.*\)$,\1,' |
+        sed 's,^git@\([^:]*\):\(.*\)$,\1/\2,' |
+        sed 's,\.git$,,'
+    )
+    gh pr create -R "$push_repo" --web --head "$github_user:$symbolic_rev"
 }
 
 # cd to the first parent dir containing .git/
@@ -228,6 +232,14 @@ function cdg() {
     while curdir=$(dirname "$curdir") && [[ $curdir != "/" ]]; do
         [[ -e $curdir/.git ]] && cd "$curdir" && return
     done
+}
+
+# Check out the local branch for a GitHub PR URL in the clipboard and cd into it.
+git-copr() {
+    local d
+    d="$(command git-copr "$@")" || return
+    echo "$d"
+    cd "$d"
 }
 
 # Bazel
@@ -1061,9 +1073,9 @@ esac
 
 ## zoxide (modern directory autojump like z)
 
-if exists zoxide && [[ $shell =~ ^zsh\|bash$ ]]; then
+if exists zoxide && [[ $__shell =~ ^zsh\|bash$ ]]; then
     # Must run after `compinit`
-    eval "$(zoxide init "$shell")"
+    eval "$(zoxide init "$__shell")"
 fi
 
 
